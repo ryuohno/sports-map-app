@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Noto Sans JP", system-ui, sans-serif;
+
+  --color-background: 255 248 240;
+  --color-foreground: 51 51 51;
+  --color-primary: 255 107 0;
+  --color-primary-foreground: 255 255 255;
+  --color-secondary: 76 175 80;
+  --color-secondary-foreground: 255 255 255;
+  --color-accent: 255 193 7;
+  --color-accent-foreground: 51 51 51;
+  --color-muted: 245 245 245;
+  --color-muted-foreground: 115 115 115;
+  --color-card: 255 255 255;
+  --color-card-foreground: 51 51 51;
+  --color-border: 224 224 224;
+  --color-input: 224 224 224;
+  --color-ring: 255 107 0;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Added proper Leaflet CSS with fallback and critical styles */
+/* Leaflet CSS - Import from CDN with proper loading */
+@import url("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
+
+/* Critical Leaflet styles to ensure map renders correctly */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 0;
+}
+
+.leaflet-tile-container {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.leaflet-tile {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+}
+
+.leaflet-pane {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.leaflet-map-pane {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Custom animations */
+@keyframes dropIn {
+  0% {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.drop-in {
+  animation: dropIn 0.6s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
